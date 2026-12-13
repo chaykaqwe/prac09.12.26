@@ -2,7 +2,7 @@ List<Book> readBooks(Path path) throws IOException {
     List<Book> books = new ArrayList<>();
     try (DataInputStream in = new DataInputStream(
             new BufferedInputStream(Files.newInputStream(path)))) {
-        int count = in.readInt();               // 30
+        int count = in.readInt();
         for (int i = 0; i < count; i++) {
             String author = in.readUTF();
             String title = in.readUTF();
